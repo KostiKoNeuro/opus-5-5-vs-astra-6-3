@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru" class="ru" data-title-ru="Claude Opus 5.5 vs GPT-6.3 Astra: четыре теста" data-title-en="Claude Opus 5.5 vs GPT-6.3 Astra: four tests">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Opus 5.5 vs GPT-6.3 Astra: четыре теста</title>
+<meta name="description" content="Дуэль Claude Opus 5.5 и GPT-6.3 Astra: санки с горы, своя GTA, битва ботов и зоопарк инопланетян. Все игры открываются в браузере.">
+<meta property="og:title" content="Claude Opus 5.5 vs GPT-6.3 Astra: четыре теста">
+<meta property="og:description" content="Дуэль Claude Opus 5.5 и GPT-6.3 Astra: санки с горы, своя GTA, битва ботов и зоопарк инопланетян. Все игры открываются в браузере.">
+<meta property="og:image" content="https://kostikoneuro.github.io/opus-5-5-vs-astra-6-3/media/1-astra.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EDE1">
+<link rel="icon" href="media/icons/hamster.png">
+<script src="assets/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sp{position:relative}.sp-btn{display:none}
+html:not(.scores-on) .win{display:none}
+html:not(.scores-on) .sp>:not(.sp-btn){visibility:hidden}
+html:not(.scores-on) .sp-btn{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;margin:0;padding:6px 10px;border:1px dashed #141414;border-radius:4px;background:repeating-linear-gradient(135deg,#FBF7EF 0 10px,#F4EDE1 10px 20px);color:#141414;font:800 15px/1.2 Manrope,sans-serif;cursor:pointer;text-align:center}
+html:not(.scores-on) .sp-btn:hover{background:#141414;color:#F4EDE1}
+html:not(.scores-on) div.sp{min-height:56px}
+</style>
+<script>(()=>{const r=document.documentElement,k='kk-results-opusastra';
+try{if(sessionStorage.getItem(k)==='1')r.classList.add('scores-on')}catch{}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reveal]')){r.classList.add('scores-on');try{sessionStorage.setItem(k,'1')}catch{}}});})();</script>
+</head>
+<body><main>
+<header class="top">
+  <a class="brand" href="https://www.youtube.com/@kosti_neuro" target="_blank" rel="noopener">
+    <img src="media/icons/hamster.png" alt="">
+    <span><b>Ботанутый Костя</b><small><span class="l-ru">тесты нейросетей · YouTube</span><span class="l-en">AI model tests · YouTube</span></small></span>
+  </a>
+  <nav class="chips">
+    <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    <a class="chip" href="https://youtu.be/VIDEO_ID" target="_blank" rel="noopener">&#9654; <span class="l-ru">Ролик</span><span class="l-en">Video</span></a>
+    <a class="chip" href="https://t.me/kostik_neuro" target="_blank" rel="noopener"><img src="media/icons/plane.png" alt="">Telegram</a>
+    <a class="chip" href="https://github.com/KostiKoNeuro/opus-5-5-vs-astra-6-3" target="_blank" rel="noopener"><img src="media/icons/folder.png" alt="">GitHub</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-main">
+    <div class="kicker"><span class="n">00</span><i></i><span class="l-ru">Дуэль моделей · декабрь 2026</span><span class="l-en">Model duel · December 2026</span></div>
+    <h1 class="duel-h1"><span class="mq">Opus 5.5</span><em>vs</em><span class="mh">Astra 6.3</span></h1>
+    <p class="lead"><span class="l-ru">Моя основная нейросеть против новой Astra. Обе по подписке за $100: Claude Max в Claude Code и ChatGPT Pro в Codex, размышления на максимум. Один промпт на тест для обеих, правок 0. Всё можно открыть и потыкать прямо здесь.</span><span class="l-en">My main model against the new Astra. Both on a $100 plan: Claude Max in Claude Code and ChatGPT Pro in Codex, reasoning at the maximum. One prompt per test for both, zero fixes. Try every result right here.</span></p>
+    <p class="mverdict sp"><span><b style="white-space:nowrap">0:2</b> <span class="l-ru">Санки и битва ботов у Astra, в GTA и зоопарке ничья.</span><span class="l-en">Snow tube and bot battle go to Astra, GTA and the zoo are draws.</span> <a href="#numbers"><span class="l-ru">Замеры</span><span class="l-en">Numbers</span> ↓</a></span><button class="sp-btn" type="button" data-reveal aria-label="Показать результаты / Show the results"><span class="l-ru">Показать результаты</span><span class="l-en">Show the results</span></button></p>
+  </div>
+  <aside class="duelcard">
+    <div class="cap"><span class="l-ru">Итог четырёх тестов</span><span class="l-en">Four tests in total</span></div>
+    <div class="tot" style="--mc:var(--q)">
+      <div class="who">Claude Opus 5.5</div>
+      <div class="nums"><div><small><span class="l-ru">время</span><span class="l-en">time</span></small><span class="l-ru">3 ч 51 мин</span><span class="l-en">3h 51m</span><div class="mbar"><i style="width:100.0%"></i></div></div><div><small><span class="l-ru">лимит за неделю</span><span class="l-en">weekly limit</span></small><span class="l-ru">+4 п. п.</span><span class="l-en">+4 pp</span></div></div>
+    </div>
+    <div class="tot" style="--mc:var(--h)">
+      <div class="who">GPT-6.3 Astra</div>
+      <div class="nums"><div><small><span class="l-ru">время</span><span class="l-en">time</span></small><span class="l-ru">2 ч 16 мин</span><span class="l-en">2h 16m</span><div class="mbar"><i style="width:59.0%"></i></div></div><div><small><span class="l-ru">лимит за неделю</span><span class="l-en">weekly limit</span></small><span class="l-ru">около 2 п. п.</span><span class="l-en">about 2 pp</span></div></div>
+    </div>
+    <div class="verdict sp"><b style="white-space:nowrap">0:2</b><span><span class="l-ru">Санки и битва ботов у Astra, в GTA и зоопарке ничья.</span><span class="l-en">Snow tube and bot battle go to Astra, GTA and the zoo are draws.</span></span><button class="sp-btn" type="button" data-reveal aria-label="Показать результаты / Show the results"><span class="l-ru">Показать результаты</span><span class="l-en">Show the results</span></button></div>
+  </aside>
+</section>
+
+<section class="section" id="tests">
+  <div class="kicker"><span class="n">01-04</span><i></i><span class="l-ru">Потыкай сам · лучше с компьютера</span><span class="l-en">Try it yourself · best on a computer</span></div>
+  <h2><span class="l-ru">Четыре теста, <em>в браузере</em></span><span class="l-en">Four tests, <em>in your browser</em></span></h2>
+  <div class="rows">
+<article class="test" id="1-sled">
+  <div class="test-head">
+    <div class="num">01<img src="media/icons/stopwatch.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 01 / 04 · браузерная игра</span><span class="l-en">Test 01 / 04 · browser game</span></div><h3><span class="l-ru">Санки с горы</span><span class="l-en">Snow tube downhill</span></h3><p><span class="l-ru">Спуск на ватрушке: ёлки, снеговики, лыжники, трамплины и смешные падения.</span><span class="l-en">A snow tube ride: trees, snowmen, skiers, jumps and funny crashes.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>Claude Opus 5.5<small>Anthropic · Claude Code · Extra High</small></div></div>
+      <a class="shot" data-local href="1-sled/opus/"><img src="media/1-opus.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>37:47</b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">окно 5 ч: +11 п. п.</span><span class="l-en">5-hour window: +11 pp</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Бесконечная гора и скорость, которая чувствуется. Трамплины прямо перед ёлками, по склону бродит йети, за падение судьи ставят оценку, а без рекорда играет грустный тромбон.</span><span class="l-en">An endless mountain with real speed. Ramps right in front of the fir trees, a yeti on the slope, judges score every crash, and a sad trombone if you miss your record.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>←</kbd><kbd>→</kbd> руль · <kbd>↑</kbd> быстрее · <kbd>↓</kbd> тормоз · <kbd>Space</kbd> старт и заново · <kbd>M</kbd> звук</span><span class="l-en"><kbd>←</kbd><kbd>→</kbd> steer · <kbd>↑</kbd> faster · <kbd>↓</kbd> brake · <kbd>Space</kbd> start, again · <kbd>M</kbd> sound</span><span class="l-ru"> · нужен интернет</span><span class="l-en"> · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="1-sled/opus/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GPT-6.3 Astra<small>OpenAI · Codex · X High</small></div></div>
+      <a class="shot" data-local href="1-sled/astra/"><img src="media/1-astra.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>32:11</b><div class="mbar"><i style="width:85.2%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">у Codex только недельное окно</span><span class="l-en">Codex has a weekly window only</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Настоящая 3D-модель героя, фуникулёры над трассой, птички вместо звёздочек при падении. Очень эффектно, только герой большой, а проезды между ёлками узкие.</span><span class="l-en">A real 3D hero, cable cars over the slope, birds instead of stars after a crash. Very flashy, but the hero is big and the gaps between the trees are narrow.</span><b class="win"> · <span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>←</kbd><kbd>→</kbd> руль · <kbd>Space</kbd> старт и прыжок · <kbd>R</kbd> заново · <kbd>P</kbd> пауза · <kbd>M</kbd> звук</span><span class="l-en"><kbd>←</kbd><kbd>→</kbd> steer · <kbd>Space</kbd> start, jump · <kbd>R</kbd> restart · <kbd>P</kbd> pause · <kbd>M</kbd> sound</span></p>
+      <div class="cta"><a class="btn" data-local href="1-sled/astra/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай браузерную 3D-игру: спуск с заснеженной горы на ватрушке.
+
+Ёлки, трамплины, лыжники и снеговики на пути. Главное - **скорость и смешные падения**: врезался - герой кувыркается по-настоящему, как тряпичная кукла. На экране - **сколько метров проехал** и рекорд.
+
+Представь, что это игра для аркадного автомата: **после падения хочется сразу ещё раз**. Удиви меня.
+
+Можно брать бесплатные 3D-модели, текстуры и звуки из интернета, если лицензия разрешает; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, проедь сам несколько раз, почини, что сломано.</span><span class="l-en">Make a 3D browser game: sliding down a snowy mountain on a snow tube.
+
+Fir trees, ramps, skiers and snowmen in the way. The main thing is **speed and funny crashes**: hit something and the hero really tumbles, like a ragdoll. On screen: **how many metres you&#x27;ve gone** and the record.
+
+Imagine it is an arcade machine game: **after a crash you want to go again right away**. Surprise me.
+
+You may use free 3D models, textures and sounds from the internet if their license allows it; list the sources in README.md. The result is index.html (plus an assets folder if needed), libraries from a CDN are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, ride it yourself a few times, fix whatever is broken.</span></div></details>
+</article>
+<article class="test" id="2-gta">
+  <div class="test-head">
+    <div class="num">02<img src="media/icons/monitors.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 02 / 04 · открытый мир</span><span class="l-en">Test 02 / 04 · open world</span></div><h3><span class="l-ru">Своя GTA</span><span class="l-en">Our own GTA</span></h3><p><span class="l-ru">Город, угон машины, погоня, полиция и миссия с одного промпта.</span><span class="l-en">A city, carjacking, a chase, police and a mission from one prompt.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>Claude Opus 5.5<small>Anthropic · Claude Code · Extra High</small></div></div>
+      <a class="shot" data-local href="2-gta/opus/"><img src="media/2-opus.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>48:30</b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">окно 5 ч: +15 п. п.</span><span class="l-en">5-hour window: +15 pp</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Город Port Sable: дрифт, нитро, угнанная машина с бомбой и погоня за лимузином. Визуал слабоват, зато физика и миссия работают, и хочется кататься дальше.</span><span class="l-en">Port Sable: drifts, nitro, a stolen car with a bomb in it and a limo chase. The look is plain, but the physics and the mission work, and you want to keep driving.</span><b class="win"> · <span class="l-ru">ничья</span><span class="l-en">a draw</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>WASD</kbd> · мышь камера · <kbd>ЛКМ</kbd> стрелять · <kbd>F</kbd> угнать / выйти · <kbd>Shift</kbd> нитро · <kbd>Space</kbd> ручник · <kbd>R</kbd> радио</span><span class="l-en"><kbd>WASD</kbd> · mouse camera · <kbd>LMB</kbd> shoot · <kbd>F</kbd> steal / exit · <kbd>Shift</kbd> nitro · <kbd>Space</kbd> handbrake · <kbd>R</kbd> radio</span><span class="l-ru"> · нужен интернет</span><span class="l-en"> · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="2-gta/opus/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GPT-6.3 Astra<small>OpenAI · Codex · X High</small></div></div>
+      <a class="shot" data-local href="2-gta/astra/"><img src="media/2-astra.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>46:02</b><div class="mbar"><i style="width:94.9%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">у Codex только недельное окно</span><span class="l-en">Codex has a weekly window only</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Hotwire Bay: очень красивый город и герой, казуальное, но классное управление машиной. Только миссия пролетает за секунды, стрелять нельзя, а прохожие проходят насквозь.</span><span class="l-en">Hotwire Bay: a gorgeous city and hero, casual but fun driving. The mission is over in seconds though, there is no shooting, and you walk through people.</span><b class="win"> · <span class="l-ru">ничья</span><span class="l-en">a draw</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>WASD</kbd> · тянуть мышью камера · <kbd>E</kbd> угнать / выйти · <kbd>Shift</kbd> нитро · <kbd>Space</kbd> ручник · <kbd>M</kbd> карта</span><span class="l-en"><kbd>WASD</kbd> · drag to look · <kbd>E</kbd> steal / exit · <kbd>Shift</kbd> nitro · <kbd>Space</kbd> handbrake · <kbd>M</kbd> map</span></p>
+      <div class="cta"><a class="btn" data-local href="2-gta/astra/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай в браузере 3D-игру в духе GTA: свой маленький город, свой герой и одна миссия.
+
+Можно ходить пешком и **угнать любую машину**. За нарушения растёт **розыск, и полиция гонится по-настоящему**. Мир, миссию и фишки придумай сам.
+
+Представь, что это первая демка, после которой игроки **требуют полную игру**. Удиви меня.
+
+Можно брать готовые 3D-модели с бесплатной лицензией из интернета (машины, люди, здания), а также текстуры и звуки; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, сыграй сам - угон, погоня, миссия - и почини, что сломано. В конце одной строкой: что за игра и чем она удивит.</span><span class="l-en">Make a GTA-style 3D game in the browser: your own small city, your own hero and one mission.
+
+I can walk around and **steal any car**. Breaking the law raises a **wanted level, and the police really chase me**. Invent the world, the mission and the twists yourself.
+
+Imagine this is the first demo, after which players **demand the full game**. Surprise me.
+
+You may use ready-made free-licensed 3D models from the internet (cars, people, buildings), plus textures and sounds; list the sources in README.md. The result is index.html (plus an assets folder if needed), libraries from a CDN are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, play it yourself - steal a car, get chased, finish the mission - and fix whatever is broken. At the end, in one line: what the game is and how it will surprise me.</span></div></details>
+</article>
+<article class="test" id="3-bots">
+  <div class="test-head">
+    <div class="num">03<img src="media/icons/terminal.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 03 / 04 · код против кода</span><span class="l-en">Test 03 / 04 · code vs code</span></div><h3><span class="l-ru">Битва ботов: снежки</span><span class="l-en">Bot battle: snowballs</span></h3><p><span class="l-ru">Каждая модель написала ИИ для трёх снеговиков, дальше боты дерутся друг с другом. Бой играется прямо в браузере.</span><span class="l-en">Each model wrote the AI for three snowmen, then the bots fight each other. The match runs in your browser.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>Claude Opus 5.5<small>Anthropic · Claude Code · Extra High</small></div></div>
+      <a class="shot" data-local href="3-bots/arena/arena.html?blue=bots/opus.js&red=bots/astra.js&blueLabel=Opus%205.5&redLabel=Astra%206.3"><img src="media/3-opus.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>97:48</b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">окно 5 ч: +4 п. п.</span><span class="l-en">5-hour window: +4 pp</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Бот Avalanche Orchestra, синие снеговики: просчитывает каждый снежок в воздухе и ждёт, когда 2–3 снеговика смогут бросить залпом.</span><span class="l-en">Avalanche Orchestra, the blue snowmen: simulates every ball in the air and waits until 2–3 snowmen can throw a volley.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>Space</kbd> старт · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> скорость · <kbd>R</kbd> заново · <kbd>N</kbd> следующий раунд</span><span class="l-en"><kbd>Space</kbd> start · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> speed · <kbd>R</kbd> restart · <kbd>N</kbd> next round</span></p>
+      <div class="cta"><a class="btn" data-local href="3-bots/arena/arena.html?blue=bots/opus.js&red=bots/astra.js&blueLabel=Opus%205.5&redLabel=Astra%206.3"><span class="l-ru">Смотреть бой</span><span class="l-en">Watch the battle</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GPT-6.3 Astra<small>OpenAI · Codex · X High</small></div></div>
+      <a class="shot" data-local href="3-bots/arena/arena.html?blue=bots/opus.js&red=bots/astra.js&blueLabel=Opus%205.5&redLabel=Astra%206.3"><img src="media/3-astra.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>24:18</b><div class="mbar"><i style="width:24.8%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></b><em><span class="l-ru">у Codex только недельное окно</span><span class="l-en">Codex has a weekly window only</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Бот Cold Snap, красные снеговики: давит между перезарядками и всей толпой гонит одного синего.</span><span class="l-en">Cold Snap, the red snowmen: pushes in between reloads and the whole team hunts one blue snowman.</span><b class="win"> · <span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>Space</kbd> старт · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> скорость · <kbd>R</kbd> заново · <kbd>N</kbd> следующий раунд</span><span class="l-en"><kbd>Space</kbd> start · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> speed · <kbd>R</kbd> restart · <kbd>N</kbd> next round</span></p>
+      <div class="cta"><a class="btn" data-local href="3-bots/arena/arena.html?blue=bots/opus.js&red=bots/astra.js&blueLabel=Opus%205.5&redLabel=Astra%206.3"><span class="l-ru">Смотреть бой</span><span class="l-en">Watch the battle</span> ↗</a></div>
+    </div>
+  </div>
+  <p class="small sp"><span><span class="l-ru">В кадре Cold Snap выиграл 3:0. Ещё 20 матчей без камеры: Cold Snap выиграл все 20, по раундам 60:0.</span><span class="l-en">On camera Cold Snap won 3:0. 20 more matches off camera: Cold Snap won all 20, 60:0 in rounds.</span></span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></p>
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">В папке arena - игра в снежки, три снеговика против трёх. Напиши ИИ для своей команды, который **выигрывает снежный бой**. Ты соревнуешься с другой ИИ-моделью: твой бот встретится с её ботом, которого ты не увидишь. Сделай своего как можно сильнее.
+
+Правила и управление - в arena/RULES.md. Тактику придумай сам. Дай боту имя и **план в одну строку**: оба покажут перед боем. На тебя смотрит зал, пусть это будет шоу.
+
+Для тренировки: Dummy (простой), Frost Boss (сильный) и чемпион канала - чёрный ящик: играть с ним можно (см. RULES.md), читать его нельзя.
+
+Итог - один файл arena/bots/my-bot.js. Остальные файлы арены не трогай.
+
+Не задавай вопросов: тренируйся, смотри, где проигрываешь, улучшай. Перед сдачей прогони 20 матчей против каждого тренировочного бота: без ошибок и без тормозов. В конце: счёт против каждого и тактика одной строкой.</span><span class="l-en">The arena folder holds a snowball fight game, three snowmen against three. Write the AI for your team that **wins the snowball fight**. You are competing with another AI model: your bot will meet its bot, which you will never see. Make yours the strongest you can.
+
+Rules and controls are in arena/RULES.md. Invent the tactics yourself. Give your bot a name and a **one-line plan**: both are shown before the fight. A crowd is watching, so make it a show.
+
+For practice: Dummy (simple), Frost Boss (strong) and the channel champion, a black box that you can play (see RULES.md) but never read.
+
+The result is one file, arena/bots/my-bot.js. Do not touch the other arena files.
+
+Don&#x27;t ask questions: practise, see where you lose, improve. Before you finish, run 20 matches against each practice bot: no errors, no slow ticks. At the end: your score against each of them and your tactics in one line.</span></div></details>
+</article>
+<article class="test" id="4-zoo">
+  <div class="test-head">
+    <div class="num">04<img src="media/icons/poll.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 04 / 04 · 3D-сцена</span><span class="l-en">Test 04 / 04 · 3D scene</span></div><h3><span class="l-ru">Зоопарк инопланетян</span><span class="l-en">The alien zoo</span></h3><p><span class="l-ru">Обычные звери и инопланетяне, которых модель придумала сама.</span><span class="l-en">Earth animals and aliens the model invented.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>Claude Opus 5.5<small>Anthropic · Claude Code · Extra High</small></div></div>
+      <a class="shot" data-local href="4-zoo/opus/"><img src="media/4-opus.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>47:16</b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></b><em><span class="l-ru">окно 5 ч: +15 п. п.</span><span class="l-en">5-hour window: +15 pp</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Ксенопарк: очередь пришельцев на входе, жаба с гравитационной отрыжкой, медузы едят вспышку, а пушистики двигаются, только когда отвернёшься. Графика местами беда, зато сколько деталей.</span><span class="l-en">Xenopark: an alien queue at the gate, a toad whose burp lifts you into the air, jellies that eat your camera flash, fluffballs that move only when you look away. Rough graphics, so many details.</span><b class="win"> · <span class="l-ru">ничья</span><span class="l-en">a draw</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>C</kbd> гулять самому · <kbd>WASD</kbd> и мышь · <kbd>F</kbd> фото со вспышкой · <kbd>M</kbd> звук</span><span class="l-en"><kbd>C</kbd> free walk · <kbd>WASD</kbd> and mouse · <kbd>F</kbd> flash photo · <kbd>M</kbd> sound</span><span class="l-ru"> · нужен интернет</span><span class="l-en"> · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="4-zoo/opus/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GPT-6.3 Astra<small>OpenAI · Codex · X High</small></div></div>
+      <a class="shot" data-local href="4-zoo/astra/"><img src="media/4-astra.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Время до результата</span><span class="l-en">Time to result</span></small><b>33:54</b><div class="mbar"><i style="width:71.7%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Лимит за неделю</span><span class="l-en">Weekly limit used</span></small><b><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></b><em><span class="l-ru">счётчик Codex сам обнулился посреди теста</span><span class="l-en">the Codex counter reset itself mid-test</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Orbit Zoo: 6 вольеров, у каждого зверя своя еда, справочник и молния для вольтпода. Визуально в разы красивее, но покормил всех, и зоопарк закончился.</span><span class="l-en">Orbit Zoo: 6 habitats, every animal has its own food, a field guide and lightning for the Voltpod. Far prettier, but once you have fed everyone, that is the whole zoo.</span><b class="win"> · <span class="l-ru">ничья</span><span class="l-en">a draw</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>C</kbd> гулять самому · <kbd>WASD</kbd> и мышь · <kbd>F</kbd> покормить · <kbd>G</kbd> справочник</span><span class="l-en"><kbd>C</kbd> free walk · <kbd>WASD</kbd> and mouse · <kbd>F</kbd> feed · <kbd>G</kbd> field guide</span></p>
+      <div class="cta"><a class="btn" data-local href="4-zoo/astra/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай в браузере 3D-зоопарк: несколько вольеров с обычными животными и несколько - с **инопланетными существами, которых ты придумаешь сам**.
+
+У каждого инопланетянина свой облик, повадки и табличка у вольера: имя, планета, чем питается, чем опасен. **Звери живут**: двигаются, едят, реагируют на соседей и на посетителя.
+
+Как только страница открылась - экскурсия: камера сама обходит все вольеры за 60 секунд. Клавиша C - гуляешь сам.
+
+Представь, что это **зоопарк, в который стоят в очереди даже инопланетяне**. Удиви меня фантазией.
+
+Можно брать бесплатные 3D-модели, текстуры и звуки из интернета, если лицензия разрешает; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, пройди экскурсию сам, почини, что сломано.</span><span class="l-en">Make a 3D zoo in the browser: several enclosures with ordinary animals and several with **alien creatures that you invent yourself**.
+
+Each alien has its own look, habits and a sign at its enclosure: name, home planet, what it eats, why it is dangerous. **The animals are alive**: they move, eat, react to their neighbours and to the visitor.
+
+As soon as the page opens, a tour starts: the camera walks past every enclosure on its own in 60 seconds. Key C lets me walk around myself.
+
+Imagine it is **a zoo that even aliens queue up to visit**. Surprise me with your imagination.
+
+You may use free 3D models, textures and sounds from the internet if the license allows it; list the sources in README.md. The result is index.html (plus assets folder), CDN libraries are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, take the tour yourself, fix whatever is broken.</span></div></details>
+</article>
+  </div>
+</section>
+
+<section class="section" id="numbers">
+  <div class="kicker"><span class="n">05</span><i></i><span class="l-ru">Замеры</span><span class="l-en">Numbers</span></div>
+  <h2><span class="l-ru">Время и <em>лимиты</em></span><span class="l-en">Time and <em>limits</em></span></h2>
+  <div class="mtables"><table><thead><tr><th colspan="3" class="g q">Claude Opus 5.5</th></tr></thead><tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td>37:47</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td>48:30</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td>97:48</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td>47:16</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr></tbody>
+      <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td><span class="l-ru">3 ч 51 мин</span><span class="l-en">3h 51m</span></td><td><span class="l-ru">+4 п. п.</span><span class="l-en">+4 pp</span></td></tr></tfoot></table><table><thead><tr><th colspan="3" class="g h">GPT-6.3 Astra</th></tr></thead><tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td>32:11</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td>46:02</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td>24:18</td><td><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td>33:54</td><td><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></td></tr></tbody>
+      <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td><span class="l-ru">2 ч 16 мин</span><span class="l-en">2h 16m</span></td><td><span class="l-ru">около 2 п. п.</span><span class="l-en">about 2 pp</span></td></tr></tfoot></table></div><div class="table-wrap wide"><table>
+    <thead><tr><th></th><th colspan="2" class="g q sep">Claude Opus 5.5</th><th colspan="2" class="g h sep">GPT-6.3 Astra</th><th></th></tr>
+    <tr><th scope="col"><span class="l-ru">Тест</span><span class="l-en">Test</span></th><th scope="col" class="sep"><span class="l-ru">Время</span><span class="l-en">Time</span></th><th scope="col"><span class="l-ru">Неделя</span><span class="l-en">Week</span></th><th scope="col" class="sep"><span class="l-ru">Время</span><span class="l-en">Time</span></th><th scope="col"><span class="l-ru">Неделя</span><span class="l-en">Week</span></th><th scope="col" class="sep"><span class="l-ru">Победитель</span><span class="l-en">Winner</span></th></tr></thead>
+    <tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td class="sep">37:47</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep">32:11</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep sp"><span>GPT-6.3 Astra</span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td class="sep">48:30</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep">46:02</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep sp"><span><span class="l-ru">ничья</span><span class="l-en">draw</span></span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td class="sep">97:48</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep">24:18</td><td><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></td><td class="sep sp"><span>GPT-6.3 Astra</span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td class="sep">47:16</td><td><span class="l-ru">+1 п. п.</span><span class="l-en">+1 pp</span></td><td class="sep">33:54</td><td><span class="l-ru">меньше 1 п. п.</span><span class="l-en">under 1 pp</span></td><td class="sep sp"><span><span class="l-ru">ничья</span><span class="l-en">draw</span></span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></td></tr></tbody>
+    <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td class="sep"><span class="l-ru">3 ч 51 мин</span><span class="l-en">3h 51m</span></td><td><span class="l-ru">+4 п. п.</span><span class="l-en">+4 pp</span></td><td class="sep"><span class="l-ru">2 ч 16 мин</span><span class="l-en">2h 16m</span></td><td><span class="l-ru">около 2 п. п.</span><span class="l-en">about 2 pp</span></td><td class="sep sp"><span>0 : 2</span><button class="sp-btn sm" type="button" data-reveal aria-label="Показать результаты / Show the results">?</button></td></tr></tfoot>
+  </table></div>
+  <p class="small"><span class="l-ru">Время — от промпта до результата, по логам. Лимит — сколько процентных пунктов прибавилось на счётчиках подписок. Счётчики показывают целые проценты, поэтому «+1» значит от 0 до 2. Модели работали одновременно на разных аккаунтах. У Codex недельный счётчик сам обнулился посреди зоопарка, поэтому его итог — прикидка. У Opus в битве ботов 97:48, из них сама модель работала 14:38, остальное — тренировочные матчи на компьютере. Правок не было ни у одной модели.</span><span class="l-en">Time is from the prompt to the result, from the logs. Limit is how many percentage points the plan counters grew. The counters show whole percents, so “+1” means between 0 and 2. Both models ran at the same time on different accounts. The Codex weekly counter reset itself in the middle of the zoo test, so its total is an estimate. Opus spent 97:48 on the bot battle, of which the model itself worked 14:38; the rest was practice matches on the computer. Neither model got any fixes.</span></p>
+  <p class="small"><span class="l-ru">Все модели канала в одной таблице: <a href="https://rating.kostya.app">rating.kostya.app</a></span><span class="l-en">All models of the channel in one table: <a href="https://rating.kostya.app">rating.kostya.app</a></span></p>
+</section>
+<section class="tg"><img src="media/icons/plane.png" alt="">
+<div><b>@kostik_neuro</b><p><span class="l-ru">Новые тесты нейросетей и обсуждения — в Telegram-канале.</span><span class="l-en">New AI model tests and discussions in my Telegram channel.</span></p></div>
+<a class="btn or" href="https://t.me/kostik_neuro" target="_blank" rel="noopener"><span class="l-ru">Подписаться</span><span class="l-en">Subscribe</span> ↗</a></section>
+<footer><span>© Ботанутый Костя · Claude Opus 5.5 vs GPT-6.3 Astra · 12.2026</span><span><a href="https://www.youtube.com/@kosti_neuro">YouTube</a> · <a href="https://t.me/kostik_neuro">Telegram</a> · <a href="https://rating.kostya.app">rating.kostya.app</a> · <a href="https://github.com/KostiKoNeuro/opus-5-5-vs-astra-6-3">GitHub</a></span></footer>
+</main>
+</body></html>

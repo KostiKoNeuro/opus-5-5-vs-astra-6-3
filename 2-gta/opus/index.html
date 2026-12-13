@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PORT SABLE — Golden Goose</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Rajdhani',Arial,sans-serif;color:#fff;user-select:none}
+canvas#game{display:block;width:100%;height:100%}
+.title{font-family:'Anton',Impact,sans-serif;letter-spacing:2px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#topright{position:absolute;top:18px;right:26px;text-align:right}
+#clock{font-family:'Anton',Impact;font-size:26px;text-shadow:2px 2px 0 #000}
+#money{font-family:'Anton',Impact;font-size:34px;color:#7dff8a;text-shadow:2px 2px 0 #000,0 0 12px rgba(0,0,0,.5)}
+#stars{font-size:34px;letter-spacing:2px;margin-top:2px;text-shadow:2px 2px 0 #000}
+#stars span{color:rgba(255,255,255,.18)}
+#stars span.on{color:#fff;text-shadow:0 0 10px #fff,2px 2px 0 #000}
+#stars.flash span.on{animation:fl .5s steps(2) infinite}
+@keyframes fl{50%{opacity:.25}}
+#weapon{font-family:'Anton',Impact;font-size:18px;opacity:.85;margin-top:4px}
+#mmwrap{position:absolute;left:24px;bottom:24px;width:220px}
+#minimap{width:220px;height:220px;border-radius:50%;border:4px solid rgba(0,0,0,.75);box-shadow:0 0 0 2px rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.6);background:#123}
+.bar{height:8px;background:rgba(0,0,0,.6);margin-top:8px;border:1px solid rgba(0,0,0,.8)}
+.bar>div{height:100%;background:linear-gradient(90deg,#3fbf4f,#78f07e);width:100%;transition:width .2s}
+#nitrobar>div{background:linear-gradient(90deg,#2a8cff,#7fd3ff)}
+#speedo{position:absolute;right:30px;bottom:26px;text-align:right;display:none}
+#kmh{font-family:'Anton',Impact;font-size:64px;line-height:1;text-shadow:3px 3px 0 #000}
+#kmh small{font-size:20px;margin-left:4px}
+#carname{font-family:'Anton',Impact;font-size:20px;color:#ffd54a;text-shadow:2px 2px 0 #000}
+#radio{font-size:18px;font-weight:700;color:#9fe;text-shadow:1px 1px 0 #000}
+#objective{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);font-size:26px;font-weight:700;text-align:center;text-shadow:2px 2px 0 #000,0 0 8px #000;max-width:70%}
+#objective b{color:#ffd54a}
+#subtitle{position:absolute;bottom:170px;left:50%;transform:translateX(-50%);font-size:24px;font-weight:700;text-align:center;max-width:72%;text-shadow:2px 2px 0 #000,0 0 6px #000;opacity:0;transition:opacity .25s}
+#subtitle .who{font-family:'Anton',Impact;letter-spacing:1px;margin-right:8px}
+#help{position:absolute;top:18px;left:24px;max-width:360px;background:rgba(0,0,0,.72);padding:12px 16px;font-size:19px;font-weight:600;border-left:4px solid #ffd54a;opacity:0;transition:opacity .3s}
+#help kbd{background:#ffd54a;color:#000;padding:0 6px;border-radius:3px;font-weight:700}
+#banner{position:absolute;top:30%;left:0;right:0;text-align:center;font-family:'Anton',Impact;font-size:72px;letter-spacing:3px;opacity:0;transition:opacity .4s;text-shadow:4px 4px 0 #000}
+#banner small{display:block;font-family:'Rajdhani';font-size:26px;letter-spacing:1px;font-weight:700}
+#bigtext{position:absolute;top:40%;left:0;right:0;text-align:center;font-family:'Anton',Impact;font-size:120px;opacity:0;transition:opacity .6s;color:#d02525;text-shadow:5px 5px 0 #000}
+#bomb{position:absolute;top:90px;left:50%;transform:translateX(-50%);width:420px;text-align:center;display:none}
+#bomb .lbl{font-family:'Anton',Impact;font-size:24px;color:#ff4a3a;text-shadow:2px 2px 0 #000}
+#bomb .bar>div{background:linear-gradient(90deg,#ff2a1a,#ffb43a)}
+#boss{position:absolute;top:90px;left:50%;transform:translateX(-50%);width:420px;text-align:center;display:none}
+#boss .lbl{font-family:'Anton',Impact;font-size:22px;color:#fff;text-shadow:2px 2px 0 #000}
+#boss .bar>div{background:linear-gradient(90deg,#b01818,#ff5a3a)}
+#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;display:none}
+#cross:before,#cross:after{content:'';position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#cross:before{left:8px;top:0;width:2px;height:18px}#cross:after{top:8px;left:0;height:2px;width:18px}
+#hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);font-size:22px;font-weight:700;text-shadow:2px 2px 0 #000}
+#hint kbd{background:#fff;color:#000;padding:0 7px;border-radius:3px}
+#busted{position:absolute;bottom:200px;left:50%;transform:translateX(-50%);width:260px;display:none;text-align:center;font-weight:700;color:#8cf}
+#busted .bar>div{background:#3a8cff}
+.lb{position:fixed;left:0;right:0;height:0;background:#000;transition:height .8s;z-index:5;pointer-events:none}
+#lbt{top:0}#lbb{bottom:0}
+body.cine .lb{height:11vh}
+body.cine #hud>*:not(#subtitle):not(#banner){visibility:hidden}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;z-index:6}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);z-index:1}
+#hurt{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 40%,rgba(200,0,0,.6) 100%);opacity:0;transition:opacity .3s;z-index:2}
+#menu{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,rgba(255,110,60,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(60,120,255,.35),transparent 60%),linear-gradient(160deg,#14081f,#05060c)}
+#menu .card{max-width:980px;width:92%;display:flex;gap:40px;align-items:center}
+#menu h1{font-family:'Anton',Impact;font-size:120px;line-height:.9;letter-spacing:4px;background:linear-gradient(180deg,#ffe28a,#ff7a3a 55%,#c02a6a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #000)}
+#menu h2{font-family:'Anton';font-size:28px;letter-spacing:6px;color:#9fe;margin:6px 0 18px}
+#menu p{font-size:20px;line-height:1.35;color:#ddd;max-width:470px}
+#menu .keys{font-size:17px;line-height:1.6;background:rgba(255,255,255,.06);padding:16px 20px;border-radius:6px;min-width:330px}
+#menu .keys b{display:inline-block;min-width:110px;color:#ffd54a}
+#play{pointer-events:auto;margin-top:24px;font-family:'Anton';font-size:30px;letter-spacing:3px;padding:12px 42px;background:#ffd54a;color:#111;border:none;cursor:pointer;box-shadow:6px 6px 0 #000;transition:transform .1s}
+#play:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
+#play:disabled{background:#555;color:#999;cursor:wait}
+#loadmsg{margin-top:10px;font-size:16px;color:#aaa}
+#pause{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);flex-direction:column}
+#pause h1{font-family:'Anton';font-size:80px}
+#pause p{font-size:22px;margin-top:10px}
+#end{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,.88));text-align:center}
+#lotusline{font-size:24px;font-weight:700;font-style:italic;color:#ff9ac8;max-width:760px;min-height:34px;margin:6px 0 14px;text-shadow:2px 2px 0 #000}
+#end h1{font-family:'Anton';font-size:96px;color:#ffd54a;text-shadow:5px 5px 0 #000}
+#end .stats{font-size:24px;margin:16px 0;line-height:1.5}
+#end .tbc{font-family:'Anton';font-size:60px;letter-spacing:6px;background:linear-gradient(180deg,#ffe28a,#ff7a3a 55%,#c02a6a);-webkit-background-clip:text;background-clip:text;color:transparent;display:none}
+#end ul{list-style:none;font-size:22px;margin-top:12px;display:none;line-height:1.5}
+#end button{pointer-events:auto;margin-top:22px;font-family:'Anton';font-size:24px;padding:10px 30px;background:#ffd54a;border:none;cursor:pointer;box-shadow:5px 5px 0 #000;display:none}
+#cards{position:fixed;inset:0;z-index:7;pointer-events:none;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 16vh 8vw}
+#cards div{font-family:'Anton';font-size:64px;letter-spacing:3px;opacity:0;transition:opacity 1s;text-shadow:4px 4px 0 #000}
+#cards div small{display:block;font-family:'Rajdhani';font-size:24px;letter-spacing:6px;color:#ffd54a}
+#skip{position:fixed;right:24px;bottom:14vh;z-index:7;font-size:18px;opacity:.7;display:none}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div><div id="hurt"></div><div id="flash"></div>
+<div class="lb" id="lbt"></div><div class="lb" id="lbb"></div>
+<div id="hud">
+  <div id="topright"><div id="clock">19:00</div><div id="money">$000000</div><div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div id="weapon">PISTOL ∞</div></div>
+  <div id="mmwrap"><canvas id="minimap" width="220" height="220"></canvas><div class="bar" id="hpbar"><div></div></div><div class="bar" id="nitrobar" style="height:5px;margin-top:4px"><div></div></div></div>
+  <div id="speedo"><div id="kmh">0<small>KM/H</small></div><div id="carname"></div><div id="radio"></div></div>
+  <div id="objective"></div>
+  <div id="subtitle"></div>
+  <div id="help"></div>
+  <div id="banner"></div>
+  <div id="bigtext"></div>
+  <div id="bomb"><div class="lbl">⚠ BOMB — KEEP ABOVE 50 KM/H</div><div class="bar"><div></div></div></div>
+  <div id="boss"><div class="lbl">VANCE'S ARMORED LIMO</div><div class="bar"><div></div></div></div>
+  <div id="cross"></div>
+  <div id="hint"></div>
+  <div id="busted"><div>GETTING BUSTED…</div><div class="bar"><div></div></div></div>
+</div>
+<div id="cards"><div id="card"></div></div>
+<div id="skip">SPACE — skip</div>
+<div id="fade"></div>
+<div id="menu"><div class="card">
+  <div>
+    <h1>PORT<br>SABLE</h1>
+    <h2>EPISODE 1 · GOLDEN GOOSE</h2>
+    <p>Three years away. One ferry ride back. Your old fixer <b style="color:#ff9a6a">Mama Lotus</b> already has a job for you: steal Councilman Vance's golden supercar from the Lucky Dragon Casino.<br><br>Easy money. Nothing in Port Sable is ever easy.</p>
+    <button id="play" disabled>LOADING…</button>
+    <div id="loadmsg">Building the city…</div>
+  </div>
+  <div class="keys">
+    <b>W A S D</b> move / drive<br>
+    <b>MOUSE</b> look &nbsp;·&nbsp; <b style="min-width:0">LMB</b> shoot<br>
+    <b>SHIFT</b> sprint / nitro<br>
+    <b>SPACE</b> jump / handbrake<br>
+    <b>F</b> steal / enter / exit car<br>
+    <b>R</b> change radio station<br>
+    <b>H</b> horn &nbsp;·&nbsp; <b style="min-width:0">C</b> camera / cinematic<br>
+    <b>V</b> voices on/off<br>
+    <b>ESC</b> pause
+  </div>
+</div></div>
+<div id="pause"><h1 class="title">PAUSED</h1><p>Click to resume · M — mute</p></div>
+<div id="end">
+  <h1>MISSION PASSED</h1>
+  <div class="stats" id="endstats"></div>
+  <div id="lotusline"></div>
+  <div class="tbc" id="tbc">TO BE CONTINUED…</div>
+  <ul id="teaser">
+    <li>★ The full game: 3 islands, 40 story missions</li>
+    <li>★ Lotus's revenge · Vance's trial · the Harbor Syndicate</li>
+    <li>★ Planes, boats, heists — and Detective Hale's secret</li>
+  </ul>
+  <button id="cont">KEEP EXPLORING PORT SABLE</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+window.THREE = THREE;
+window.ADDONS = {EffectComposer, RenderPass, UnrealBloomPass, OutputPass};
+const files = ['js/audio.js','js/world.js','js/entities.js','js/game.js'];
+for (const f of files) {
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = location.protocol === 'file:' ? f : f + '?v=' + Date.now(); s.onload = res; s.onerror = () => rej(new Error('Failed ' + f)); document.body.appendChild(s); });
+}
+window.bootGame();
+</script>
+</body>
+</html>

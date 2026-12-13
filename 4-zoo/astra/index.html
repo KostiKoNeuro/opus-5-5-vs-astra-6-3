@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0a455f">
+ <title>Orbit Zoo - A 60-second interplanetary safari</title>
+ <link rel="stylesheet" href="assets/park.css">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23ffc944'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="paw" viewBox="0 0 74 64">
+  <g transform="rotate(-12 36 32)">
+   <path d="M15 38Q12 55 32 57Q55 61 59 38Q62 23 48 15Q32 8 20 19Q13 26 15 38" fill="#103851" stroke="none"/>
+   <path d="M14 29C1 34 0 46 23 47C49 48 78 35 69 27Q65 23 57 23" fill="none" stroke="#ffcb40" stroke-width="5.5"/>
+   <g fill="#fff" stroke="none"><ellipse cx="27" cy="18" rx="5.4" ry="7.6" transform="rotate(-12 27 18)"/>
+    <ellipse cx="41" cy="17" rx="5.4" ry="7.6" transform="rotate(13 41 17)"/>
+    <ellipse cx="16.9" cy="26" rx="4.5" ry="6" transform="rotate(-23 17 26)"/>
+    <ellipse cx="53" cy="25" rx="4.5" ry="6" transform="rotate(26 53 25)"/>
+    <path d="M34 25C28 25 27 30 23 33C17 37 20 44 26 43Q34 40 41 43C48 44 52 38 46 33C42 30 40 25 34 25"/>
+   </g>
+  </g><path d="M61 2L63.5 9L70 11L63.5 13L61 20L59 13L52 11L59 9Z" fill="#ffe36b" stroke="none"/>
+ </symbol>
+ <symbol id="bookIcon" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4V19Q7 17 12 20Q17 17 22 19V4C19 3 15 3 12 6V20"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/></symbol>
+ <symbol id="left" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></symbol>
+ <symbol id="food" viewBox="0 0 24 24"><path d="M11.8 8C7 4 1 8 3 15C5 21 7.7 22 12 20.9C16 22 19 21 20.9 15C23 8 17 5 12 8Z"/><path d="M11.9 8Q12 4 9 2M13 6Q15 1 20 2Q19 6 13 6M6.8 12Q7 11 8 10.8"/></symbol>
+</svg>
+<main>
+ <canvas id="zoo" aria-label="Orbit Zoo 3D tour. Press C to walk, F to feed, or click a sign to open the field guide."></canvas>
+ <div id="shade"></div>
+ <header>
+  <div class="brand"><svg><use href="#paw"/></svg><span>Orbit <b>Zoo</b></span></div>
+  <div class="actions">
+   <button class="glass circle" id="guide" aria-label="Field guide" title="Field guide (G)"><svg><use href="#bookIcon"/></svg></button>
+   <button class="glass circle" id="sound" aria-label="Sound" title="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#speaker"/><path class="off" d="M16.5 10L21 14.5M21 10L16.5 14.5"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+   <button class="glass circle" id="full" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+  </div>
+ </header>
+ <button id="pocket" class="glass" aria-label="Read animal entry"></button>
+ <footer>
+  <div class="glass dock">
+   <div id="auto">
+    <button id="pause" aria-label="Pause tour" title="Pause tour (Space)">
+     <svg viewBox="0 0 24 24" class="playing"><path stroke-width="4.5" d="M8 6V18M16 6V18"/></svg>
+     <svg viewBox="0 0 24 24" class="paused"><path fill="currentColor" d="M7 4.7V19.3L19 12Z"/></svg>
+    </button>
+    <div class="tour">
+     <div><span id="tourLabel">Auto tour</span><time><span id="elapsed">00:00</span> <span>/ 01:00</span></time></div>
+     <nav id="stops" aria-label="Jump to habitat"></nav>
+    </div>
+   </div>
+   <div id="walkTips"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Walk<span class="drag"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6V10"/></svg>Drag to look</span></div>
+   <button id="mode" title="Change mode (C)"><kbd>C</kbd><span>Free walk</span></button>
+  </div>
+  <button id="feed" class="glass" title="Feed animal (F)"><svg><use href="#food"/></svg><span>Feed</span><kbd>F</kbd></button>
+ </footer>
+ <div id="stick"><div></div></div>
+ <dialog id="book" aria-labelledby="species">
+  <article>
+   <div class="bookBar"><svg><use href="#bookIcon"/></svg> Field guide<button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div>
+   <div id="tag"></div>
+   <h1 id="species"></h1>
+   <section id="facts"></section>
+   <p id="story"></p>
+   <p id="what"></p>
+   <div class="bookEnd">
+    <button id="prev" aria-label="Previous animal"><svg><use href="#left"/></svg></button>
+    <span id="counter"></span>
+    <button id="next" aria-label="Next animal"><svg><use href="#left"/></svg></button>
+    <button id="visit">Visit habitat</button>
+   </div>
+  </article>
+ </dialog>
+ <div id="opening"><svg><use href="#paw"/></svg><div>Orbit Zoo</div><span>Opening the gates</span></div>
+</main>
+<script src="assets/three.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/world.js"></script>
+<script src="assets/animals.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/life.js"></script>
+<script src="assets/tour.js"></script>
+</body>
+</html>

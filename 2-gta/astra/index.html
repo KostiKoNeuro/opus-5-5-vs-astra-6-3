@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no"
+    />
+    <title>HOTWIRE BAY | Dead Air</title>
+    <link rel="stylesheet" href="assets/game.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="wash"></div>
+    <div id="hud">
+      <div id="mission">
+        <div class="taskTitle">
+          <svg width="35" height="25" viewBox="0 0 35 25" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M2 0H33L35 2V23L33 25H2L0 23V2ZM8 5a5 5 0 0 0 0 10H27A5 5 0 0 0 27 5ZM8 7a3 3 0 1 0 .01 0M27 7a3 3 0 1 0 .01 0M8 18H27L29 23H6Z"
+            />
+          </svg>
+          <strong id="missionName">Dead Air</strong><span id="segments"></span>
+        </div>
+        <div id="task"><i></i><span id="objective">Steal any car</span></div>
+      </div>
+      <div id="topright">
+        <div id="wanted">
+          <div id="stars"></div>
+          <div id="wantedText"></div>
+          <div id="evade"><i></i></div>
+        </div>
+        <button id="menu" aria-label="Pause game" title="Pause and map (Esc)">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path stroke="currentColor" stroke-width="5" d="M4 1V17M14 1V17" />
+          </svg>
+        </button>
+      </div>
+      <div id="tip"></div>
+      <div id="marker"></div>
+      <div id="prompt">
+        <div><b id="ekey">E</b><span id="promptText">Steal Comet GT</span></div>
+      </div>
+      <div id="mapBox"><canvas id="radar" width="420" height="420"></canvas></div>
+      <div id="turn">
+        <svg width="30" height="32" viewBox="0 0 30 32">
+          <path
+            d="M6 30V17Q6 11 12 11H26M18 3L26 11L18 19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linejoin="round"
+          /></svg
+        ><b></b>
+      </div>
+      <div id="locale">
+        <span id="district">Solana Beach</span>
+        <div><i></i><span id="street">Ocean Drive</span></div>
+      </div>
+      <div id="dash">
+        <div id="autoName">Comet GT</div>
+        <div id="speedLine"><strong id="speed">000</strong><span>km/h</span></div>
+        <div id="meters">
+          <div>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 10L6 4H18L21 10V20H17V17H7V20H3ZM6 10H18L16.5 6H7.5ZM6 12V14H9V12ZM15 12V14H18V12Z"
+                fill-rule="evenodd"
+              /></svg
+            ><span><i id="health"></i></span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M13 1H20L14 9H21L7 24L9.5 14H3Z" /></svg
+            ><span><i id="fuel"></i></span>
+          </div>
+        </div>
+      </div>
+      <div id="middle">
+        <div id="capture">
+          <b>Getting busted</b>
+          <div><i></i></div>
+        </div>
+        <div id="message"><strong></strong><span></span></div>
+        <div class="guide" id="walk">
+          <div><kbd>WASD</kbd> Move</div>
+          <div><kbd>Shift</kbd> Sprint</div>
+          <div><kbd>Space</kbd> Jump</div>
+          <div>
+            <svg width="15" height="19" viewBox="0 0 15 20">
+              <rect
+                x="1"
+                y="1"
+                width="13"
+                height="18"
+                rx="6.5"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.7"
+              />
+              <path d="M7.5 4V8" stroke="currentColor" stroke-width="2" />
+            </svg>
+            Drag to look
+          </div>
+        </div>
+        <div class="guide" id="drive">
+          <div><kbd>WASD</kbd> Drive</div>
+          <div><kbd>Shift</kbd> Nitro</div>
+          <div><kbd>Space</kbd> Drift</div>
+          <div><kbd>E</kbd> Exit</div>
+          <div><kbd>R</kbd> Reset</div>
+        </div>
+      </div>
+    </div>
+    <div id="touch">
+      <div class="left">
+        <button data-key="KeyA">&#9664;</button><button data-key="KeyD">&#9654;</button>
+      </div>
+      <div class="right">
+        <button data-key="KeyE">E</button><button data-key="Space" id="touchSpace">Jump</button
+        ><button data-key="ShiftLeft" id="touchShift">Run</button
+        ><button data-key="KeyS">&#9660;</button><button data-key="KeyW">&#9650;</button>
+      </div>
+    </div>
+    <div id="overlay">
+      <div id="pause" class="sheet">
+        <section>
+          <div class="brand">Hotwire <em>Bay</em></div>
+          <div id="missionStatus"></div>
+          <div class="control"><kbd>WASD</kbd> Move or drive</div>
+          <div class="control"><kbd>E</kbd> Steal or exit any car</div>
+          <div class="control"><kbd>Shift</kbd> Sprint or use nitro</div>
+          <div class="control"><kbd>Space</kbd> Jump or handbrake</div>
+          <div class="control"><kbd>Drag</kbd> Look around</div>
+          <div class="control"><kbd>C</kbd> Look behind</div>
+          <div class="control"><kbd>R</kbd> Return car to road</div>
+          <div class="control"><kbd>H</kbd> Horn or police siren</div>
+          <div class="options">
+            <button id="music">Music on</button><button id="sound">Sound on</button>
+          </div>
+          <button class="primary" id="resume">Resume</button>
+          <button class="replay">Restart mission</button>
+        </section>
+        <div id="bigMap">
+          <canvas id="map" width="840" height="840"></canvas>
+          <div class="legend"><span>▲ Vega</span><span>◆ Objective</span><span>● Police</span></div>
+        </div>
+      </div>
+      <div id="result" class="sheet">
+        <div id="label"></div>
+        <h1 id="resultTitle"></h1>
+        <div id="sub"></div>
+        <div id="stats"></div>
+        <div id="choices">
+          <button class="primary" id="primary"></button><button class="replay">Restart mission</button>
+        </div>
+      </div>
+    </div>
+    <div id="loader">
+      <div class="brand">Hotwire <em>Bay</em></div>
+      <p id="loadText">Tuning in to 97.6 FM</p>
+    </div>
+    <script src="assets/game.js"></script>
+  </body>
+</html>
