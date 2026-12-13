@@ -3,7 +3,7 @@
 My main coding model against the new Astra. Both on a $100 plan (Claude Max in Claude Code, ChatGPT Pro in Codex), reasoning at the maximum (Extra High / X High). The same prompt per test for both, zero fixes.
 
 **▶ Play in your browser:** https://kostikoneuro.github.io/opus-5-5-vs-astra-6-3/
-**🎬 Video (Russian):** https://youtu.be/VIDEO_ID
+**🎬 Video (Russian):** https://youtu.be/gSCokHR0CL4
 **📊 Model ratings of the channel:** https://rating.kostya.app
 **💬 Telegram:** https://t.me/kostik_neuro
 

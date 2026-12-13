@@ -3,7 +3,7 @@
 Запуск:  python _src/build.py <папка ролика с 01-санки, 02-своя-gta, 03-битва-ботов, 04-зоопарк-вслепую>
 Без аргумента папкой ролика считается родительская папка репозитория.
 Цифры — как в ролике: время до результата по логам харнеса и прирост счётчиков подписок. Баллов на странице нет.
-Ссылка на ролик пока заглушка VIDEO_ID: заменить, когда ролик выйдет.
+Ссылка на ролик: https://youtu.be/gSCokHR0CL4
 """
 import html, shutil, sys
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJ = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent
 REPO = "https://github.com/KostiKoNeuro/opus-5-5-vs-astra-6-3"
 SITE = "https://kostikoneuro.github.io/opus-5-5-vs-astra-6-3/"
-VIDEO = "https://youtu.be/VIDEO_ID"
+VIDEO = "https://youtu.be/gSCokHR0CL4"
 
 # класс q — Opus (синий, как синие снеговики на арене), h — Astra
 M = {"q": {"name": "Claude Opus 5.5", "maker": "Anthropic · Claude Code · Extra High"},
