@@ -39,3 +39,9 @@ Time is from the prompt to the result, from the logs. Limits are percentage poin
 None: every game is the model's first result. No code was edited by hand; for the browser battle both bot files are only wrapped in a function so they can run on one page.
 
 Third-party assets and licences are listed in the README of each game folder. The Opus games load three.js and fonts from a CDN, so they need an internet connection; the Astra games work offline.
+
+## License · Лицензия
+
+© 2026 Ботанутый Костя. All rights reserved. Play and read the code freely; copying, re-uploading the games to other sites (Yandex Games, Poki, CrazyGames, itch.io…) or selling them needs written permission. Details and third-party licenses: [LICENSE](LICENSE). Original: https://rating.kostya.app
+
+Играть и смотреть код можно; копировать, перезаливать игры на другие площадки и продавать — только с письменного разрешения. Подробно: [LICENSE](LICENSE).
